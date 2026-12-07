@@ -1449,7 +1449,7 @@ body {
       <span style="font:700 1rem var(--ff-mono);letter-spacing:.1em;color:var(--red-bright)">ADMIN PANEL</span>
     </div>
     <span style="font-size:.7rem;color:var(--dim);margin-left:auto;font-family:var(--ff-mono)">ROOT ACCESS</span>
-    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.11</span>
+    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.12</span>
   </div>
   <div style="flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px">
     <!-- Stats bar -->
@@ -4587,7 +4587,7 @@ function patchOnLoginForAdmin(){
    STATUS TICKER + MARQUEE INIT
 ══════════════════════════════════════════════ */
 var tickerMessages=[
-  '⬡ VOID HUB v3.11 — Zero-log encrypted platform',
+  '⬡ VOID HUB v3.12 — Zero-log encrypted platform',
   '◈ Ghost Mode: your activity is invisible to all',
   '🔥 Burn Notes: messages that self-destruct on read',
   '🔐 PIN Lock: auto-locks after inactivity',
@@ -6167,7 +6167,7 @@ function termExec(cmd){
     hash:function(){if(!args.length){termPrint('Usage: hash <text>','var(--gold)');return;}termPrint(hashStr(args.join(' ')));},
     base64:function(){try{termPrint(btoa(args.join(' ')));}catch(e){termPrint('Error: '+e.message,'var(--red-bright)');}},
     decode:function(){try{termPrint(atob(args[0]||''));}catch(e){termPrint('Error: invalid base64','var(--red-bright)');}},
-    version:function(){termPrint('VOID HUB v3.11 — encrypted private messaging');},
+    version:function(){termPrint('VOID HUB v3.12 — encrypted private messaging');},
     logout:function(){doLogout();termPrint('Logged out.');},
     status:function(){if(!me||!args.length){termPrint('Usage: status <message>','var(--gold)');return;}fbPatch('users/'+fbKey(me.username),{status:args.join(' ')}).then(function(){termPrint('Status updated.');});},
   };
@@ -7151,6 +7151,14 @@ window.adminLoadPets=function(){
   var toast=document.createElement('div');
   toast.id='puroToast';
   document.body.appendChild(toast);
+  /* why button */
+  var wb=document.createElement('button');wb.id='petWhyBtn';wb.textContent='why is this a button?';
+  wb.style.cssText='position:fixed;bottom:52px;right:14px;z-index:998;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 7px;font-size:.45rem;color:rgba(255,255,255,.2);cursor:pointer;letter-spacing:.04em;backdrop-filter:blur(6px)';
+  document.body.appendChild(wb);
+  var wt=document.createElement('div');wt.id='petWhyText';wt.style.cssText='display:none;position:fixed;bottom:68px;right:14px;z-index:997;width:280px;max-height:200px;overflow-y:auto;padding:8px 10px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.05);border-radius:8px;backdrop-filter:blur(10px)';
+  wt.innerHTML='<p style="font-size:.38rem;line-height:1.5;color:rgba(255,255,255,.18);font-family:Georgia,serif;text-align:justify;margin:0">One must, in the first instance, acknowledge the profoundly quixotic and indeed sesquipedalian nature of the interrogative now placed before the interlocutor, for the ontological ramifications of a tactile-simulacrum interface element — colloquially denominated a “button” — dedicated to the perfunctory and entirely ceremonial act of bestowing digital affection upon a monochromatic anthropomorphic entity designated “Puro” cannot, by any metric of epistemological rigor, be understated, nor indeed overstated, for both extremities of evaluative magnitude are, in this particular phenomenological context, equally veridical and simultaneously chimerical.<br><br>The provenance of this computational artifact finds its antecedents not in the quotidian annals of software engineering praxis, but rather in the liminal interstices between absurdist philosophical discourse and the recondite machinations of interface design — a discipline which, one might contend with considerable justification, has long since abandoned any pretension toward teleological coherence. The button exists, therefore it was necessitated; it was necessitated, therefore some ineffable concatenation of circumstances, themselves begotten by an antecedent series of equally inscrutable determinations, conspired to render its instantiation not merely desirable but, in the parlance of the scholastic metaphysicians, an apodictic inevitability.<br><br>Consider, if you will, the phenomenological implications of digital palpation. The user, ensconced within the corporeal prison of their mundane existence, extends a phalangeal appendage toward a capacitive or resistive surface, thereby initiating an electromagnetic perturbation that is subsequently transduced into a binary signal, which then propagates through several strata of abstraction — from the hardware interrupt controller to the operating system’s event dispatcher, thence to the browser’s rendering engine, and finally to the JavaScript execution context wherein a callback function, itself an anonymous closure of no particular distinction, executes a series of instructions that culminate in the modification of a Document Object Model node’s textual content. This entire Rube Goldbergian concatenation of electromechanical and computational events — consuming, one estimates, several billion transistor state-changes and approximately fourteen joules of thermal energy dissipated into the ambient atmosphere — produces, in its ultimate terminus, the fleeting apparition of an emoticon accompanied by onomatopoeic text suggesting that an imaginary creature has experienced gratification.<br><br>The sheer preposterousness of this causal chain, when enumerated with such pedantic exactitude, ought to engender in the contemplative observer a sensation not unlike the vertiginous bewilderment experienced by Kierkegaard upon first apprehending the absurdity of the aesthetic mode of existence. For what picture, pray tell, corresponds to the proposition “one has petted a digital creature and this action has been persisted to a NoSQL database in perpetuity”? The tractarian framework offers no quarter for such flagrant violations of logical atomism.<br><br>It bears mentioning — though one hesitates to belabor what is, to the perspicacious reader, an already self-evident verity — that the chromatic selection of the button itself was not arrived at through any systematic application of color theory, Gestalt principles, or the Munsell chromatic taxonomy, but rather through the altogether more pedestrian methodology of “it looked approximately correct upon cursory inspection.” This cavalier approach to aesthetic determination represents the apotheosis of a design philosophy that one might term “strategic insouciance” — a methodology wherein the deliberate abnegation of deliberation paradoxically produces results of greater authenticity than those achieved through laborious contemplation.<br><br>The persistence layer introduces yet another stratum of philosophical perplexity. For one must ask: cui bono? Who benefits from the preservation of this datum? The user, who derives no material advantage from the knowledge that their button-press has been immortalized in a JSON tree? Perhaps the beneficiary is the collective unconscious of humanity itself, enriched infinitesimally by the addition of one more datum to the ever-expanding corpus of human digital exhaust.<br><br>In the final analysis — the Pet Puro button exists because someone decided that it should exist. This decision, like all decisions, was simultaneously free and determined, rational and arbitrary, meaningful and meaningless. One pets Puro because the button is there. The button is there because one might pet Puro. This circularity is not a flaw in the reasoning; it is the reasoning.</p>';
+  document.body.appendChild(wt);
+  wb.addEventListener('click',function(){wt.style.display=wt.style.display==='none'?'block':'none';wb.textContent=wt.style.display==='none'?'why is this a button?':'hide explanation';});
   // Handler
   var timer=null;
   btn.addEventListener('click',function(){
