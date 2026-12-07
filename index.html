@@ -25,17 +25,15 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
-html { height: 100% }
+html { height: 100%; touch-action: manipulation }
 body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--ff-head);
   -webkit-font-smoothing: antialiased;
-  /* no overflow:hidden — it kills touch scroll inside fixed screens on some mobile browsers */
-  position: fixed;
-  inset: 0;
+  touch-action: manipulation;         /* prevent pinch-zoom */
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -47,15 +45,26 @@ body {
 }
 
 /* ── SCREENS ── */
-.screen {
-  position: fixed; inset: 0;
-  display: flex; flex-direction: column;
-  overflow: hidden;
-  z-index: 1;
-  opacity: 0; pointer-events: none;
-  transition: opacity .35s ease;
+/* Screens use display:none/flex for switching. Hub screen scrolls the page
+   natively; other screens are viewport-locked with internal scroll areas.
+   !important on display prevents .generic-screen or later rules from
+   making inactive screens visible. */
+.screen:not(.active) {
+  display: none !important;
 }
-.screen.active { opacity: 1; pointer-events: all }
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+/* non-hub screens: lock to viewport so their inner overflow-y:auto areas work */
+.screen.active:not(#hubScreen) {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+}
 
 /* ── AUTH SCREEN ── */
 #authScreen {
@@ -127,16 +136,8 @@ body {
 .auth-msg.ok { color: #4fd1a0 }
 
 /* ── HUB SCREEN ── */
-/* hub screen is the SCROLL CONTAINER itself — most reliable mobile pattern.
-   Uses absolute (not fixed) so parent body:fixed provides the containing block,
-   and overflow-y:auto enables native touch scroll. */
 #hubScreen {
-  position: absolute !important;
-  inset: 0;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+  /* just a regular flexbox column — page scrolls natively */
 }
 #hubScrollBody {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -785,7 +786,8 @@ body {
 /* ── NEW SCREENS (Burn Notes / Identity / Block List / Stats / Themes / PIN / Dead Man) ── */
 .generic-screen {
   padding: 0;
-  display: flex; flex-direction: column;
+  /* display:flex comes from .screen.active — do NOT set it here
+     or it overrides .screen:not(.active){display:none} */
 }
 .generic-head {
   padding: 16px 18px; flex-shrink: 0;
@@ -1447,7 +1449,7 @@ body {
       <span style="font:700 1rem var(--ff-mono);letter-spacing:.1em;color:var(--red-bright)">ADMIN PANEL</span>
     </div>
     <span style="font-size:.7rem;color:var(--dim);margin-left:auto;font-family:var(--ff-mono)">ROOT ACCESS</span>
-    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.8</span>
+    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.9</span>
   </div>
   <div style="flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px">
     <!-- Stats bar -->
@@ -2753,6 +2755,7 @@ function encipherText(s){
 function openScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
   document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
   if(id==='msgScreen')initMsgScreen();
 }
 window.openScreen=openScreen;
@@ -4574,7 +4577,7 @@ function patchOnLoginForAdmin(){
    STATUS TICKER + MARQUEE INIT
 ══════════════════════════════════════════════ */
 var tickerMessages=[
-  '⬡ VOID HUB v3.8 — Zero-log encrypted platform',
+  '⬡ VOID HUB v3.9 — Zero-log encrypted platform',
   '◈ Ghost Mode: your activity is invisible to all',
   '🔥 Burn Notes: messages that self-destruct on read',
   '🔐 PIN Lock: auto-locks after inactivity',
@@ -6154,7 +6157,7 @@ function termExec(cmd){
     hash:function(){if(!args.length){termPrint('Usage: hash <text>','var(--gold)');return;}termPrint(hashStr(args.join(' ')));},
     base64:function(){try{termPrint(btoa(args.join(' ')));}catch(e){termPrint('Error: '+e.message,'var(--red-bright)');}},
     decode:function(){try{termPrint(atob(args[0]||''));}catch(e){termPrint('Error: invalid base64','var(--red-bright)');}},
-    version:function(){termPrint('VOID HUB v3.8 — encrypted private messaging');},
+    version:function(){termPrint('VOID HUB v3.9 — encrypted private messaging');},
     logout:function(){doLogout();termPrint('Logged out.');},
     status:function(){if(!me||!args.length){termPrint('Usage: status <message>','var(--gold)');return;}fbPatch('users/'+fbKey(me.username),{status:args.join(' ')}).then(function(){termPrint('Status updated.');});},
   };
