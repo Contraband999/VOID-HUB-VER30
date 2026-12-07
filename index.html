@@ -1449,7 +1449,7 @@ body {
       <span style="font:700 1rem var(--ff-mono);letter-spacing:.1em;color:var(--red-bright)">ADMIN PANEL</span>
     </div>
     <span style="font-size:.7rem;color:var(--dim);margin-left:auto;font-family:var(--ff-mono)">ROOT ACCESS</span>
-    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.12</span>
+    <span style="font-size:.62rem;color:var(--red-bright);font-family:var(--ff-mono);background:rgba(179,0,15,.12);border:1px solid rgba(179,0,15,.3);border-radius:5px;padding:2px 7px;margin-left:6px">v3.13</span>
   </div>
   <div style="flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px">
     <!-- Stats bar -->
@@ -4587,7 +4587,7 @@ function patchOnLoginForAdmin(){
    STATUS TICKER + MARQUEE INIT
 ══════════════════════════════════════════════ */
 var tickerMessages=[
-  '⬡ VOID HUB v3.12 — Zero-log encrypted platform',
+  '⬡ VOID HUB v3.13 — Zero-log encrypted platform',
   '◈ Ghost Mode: your activity is invisible to all',
   '🔥 Burn Notes: messages that self-destruct on read',
   '🔐 PIN Lock: auto-locks after inactivity',
@@ -6167,7 +6167,7 @@ function termExec(cmd){
     hash:function(){if(!args.length){termPrint('Usage: hash <text>','var(--gold)');return;}termPrint(hashStr(args.join(' ')));},
     base64:function(){try{termPrint(btoa(args.join(' ')));}catch(e){termPrint('Error: '+e.message,'var(--red-bright)');}},
     decode:function(){try{termPrint(atob(args[0]||''));}catch(e){termPrint('Error: invalid base64','var(--red-bright)');}},
-    version:function(){termPrint('VOID HUB v3.12 — encrypted private messaging');},
+    version:function(){termPrint('VOID HUB v3.13 — encrypted private messaging');},
     logout:function(){doLogout();termPrint('Logged out.');},
     status:function(){if(!me||!args.length){termPrint('Usage: status <message>','var(--gold)');return;}fbPatch('users/'+fbKey(me.username),{status:args.join(' ')}).then(function(){termPrint('Status updated.');});},
   };
@@ -7086,7 +7086,7 @@ window.adminLoadPets=function(){
     list.innerHTML=showing.map(function(e){
       var time=e.ts?new Date(e.ts).toLocaleString():'?';
       return '<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">'
-        +'<div style="font:.8rem var(--ff-head);color:var(--ink)">'+((e.msg||'').replace(/</g,'&lt;'))+'</div>'
+        +'<div style="font:.8rem var(--ff-head);color:var(--ink)">'+((e.who||e.msg||'anonymous').replace(/</g,'&lt;'))+'</div>'
         +'<div style="font:.65rem var(--ff-mono);color:var(--dim);white-space:nowrap;margin-left:10px">'+time+'</div>'
         +'</div>';
     }).join('');
@@ -7170,8 +7170,9 @@ window.adminLoadPets=function(){
     if(timer)clearTimeout(timer);
     timer=setTimeout(function(){toast.classList.remove('show')},2200);
     // Log to Firebase
+    var _who=(me&&me.username)?me.username:(function(){var u=navigator.userAgent;var m=u.match(/(?:Chrome|Firefox|Safari|Edge|Opera)\/[\d.]+/);return m?m[0]:'anonymous'})();
     fetch(FB_PETS,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({msg:msgs[idx],ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
+      body:JSON.stringify({who:_who,ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
     }).catch(function(){});
   });
 })();
